@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Halcyon Ring was built — the guide</title>
+<meta name="description" content="A walkthrough of Halcyon Ring's signature techniques: the flowing dusk-gradient canvas, the 4-7-8 breathing ring, and the animated SVG hypnogram." />
+<meta name="theme-color" content="#141026" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#141026;--ink:#efe9f4;--dim:#b4a9c4;--faint:#6f6683;--rose:#e5a9b0;--indigo:#6d6ae0;
+  --gold:#e8c68a;--line:rgba(239,233,244,.12);--max:760px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.66;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(90% 55% at 75% 0%, rgba(232,198,138,.10), transparent 60%),
+    radial-gradient(80% 60% at 80% 45%, rgba(229,169,176,.14), transparent 65%),
+    radial-gradient(110% 80% at 20% 25%, rgba(109,106,224,.24), transparent 70%),
+    var(--bg);
+  background-attachment:fixed}
+a{color:var(--rose);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:clamp(28px,6vw,80px) clamp(18px,5vw,32px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:3rem;
+  font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.12em;color:var(--dim)}
+.top a{color:var(--dim)}.top a:hover{color:var(--rose)}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.3rem,6vw,3.7rem);line-height:1.06;margin-bottom:.6rem}
+h1 em{color:var(--rose);font-style:italic}
+.sub{color:var(--dim);font-size:1.1rem;font-weight:300;margin-bottom:3rem}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(1.55rem,3.6vw,2.05rem);margin:2.9rem 0 1rem}
+.ey{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2.4rem}
+p{color:#d9d1e2;margin:1rem 0}
+strong{color:var(--ink);font-weight:600}
+ul{margin:1rem 0 1rem 1.1rem;color:#d9d1e2}li{margin:.45rem 0}
+pre{background:rgba(16,12,32,.75);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;
+  margin:1.2rem 0;font-family:"DM Mono",monospace;font-size:.8rem;line-height:1.7;color:#d9d1e2}
+code{font-family:"DM Mono",monospace;font-size:.88em;color:var(--gold)}
+pre code{color:inherit}
+.rule{height:1px;background:var(--line);margin:3rem 0;border:0}
+.back{display:inline-block;margin-top:2.5rem;font-family:"DM Mono",monospace;font-size:.8rem}
+.note{color:var(--dim);font-size:.92rem}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← Halcyon Ring</a>
+    <span>THE GUIDE · HOW IT WAS BUILT</span>
+  </div>
+
+  <span class="ey">Design showcase · build notes</span>
+  <h1>A page that <em>breathes.</em></h1>
+  <p class="sub">Halcyon Ring sells eight hours of stillness, so the site had to move the way sleep
+    does — slowly, softly, on a cadence you can feel in your chest. One HTML file, one stylesheet,
+    one script. No frameworks, no three.js, no images.</p>
+
+  <h2>The idea</h2>
+  <p>A sleep wearable earns trust in two ways: it must feel <strong>calm</strong> (nothing about it
+    should cost you adrenaline) and it must feel <strong>measured</strong> (real charts, real numbers,
+    shown honestly). So the page splits its personality: an ambient dusk that drifts like weather and
+    a ring that literally breathes with you, sitting above a morning report built from the patterns
+    shipped sleep apps have already taught people to read — a score dial that shows its work, and a
+    hypnogram of the night.</p>
+
+  <h2>The stack</h2>
+  <ul>
+    <li><strong>Plain HTML/CSS/JS.</strong> The three signature effects are a low-resolution 2D canvas,
+      one transform, and some staggered SVG rects — a framework would be furniture in an empty room.</li>
+    <li><strong>Canvas 2D</strong> for the dusk gradient and a one-shot starfield. <strong>Inline SVG</strong>
+      for the hypnogram, the score dial and the titanium ring render. No image files anywhere on the site.</li>
+    <li><strong>Instrument Serif / DM Sans / DM Mono</strong> — a soft, humane serif for the display
+      voice, a rounded grotesque for body copy, a mono for every metric.</li>
+    <li>Signature easing: <code>cubic-bezier(.5,.05,.15,1)</code> at 1.3s+, everywhere. Long, symmetric,
+      breath-like — nothing on this page snaps.</li>
+  </ul>
+
+  <h2>Signature technique #1 — the flowing dusk</h2>
+  <p>The background is a canvas rendered at <strong>14% of the viewport size</strong> and stretched by
+    CSS. Four radial-gradient "fields" (indigo, rose, gold, deep violet) drift on independent, very slow
+    sine paths and are composited additively:</p>
+  <pre><code>ctx.globalCompositeOperation = 'lighter';
+for (const f of FIELDS) {
+  const x = (f.cx + f.dx * Math.sin(t * f.sx + f.p)) * W;   // sx ≈ 0.00003
+  const y = (f.cy + f.dy * Math.cos(t * f.sy + f.p * 1.7)) * H;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * Math.max(W, H));
+  g.addColorStop(0, `rgba(${f.c},${f.a})`);
+  g.addColorStop(1, `rgba(${f.c},0)`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}</code></pre>
+  <p>The trick is the downscale: at ~185×120 pixels the gradients blur into atmosphere for free when the
+    browser stretches them, and the loop is throttled to ~15fps because weather doesn't need 60. With
+    <code>prefers-reduced-motion</code> it renders exactly one frame; with JavaScript off, a CSS
+    radial-gradient fallback on <code>body</code> paints the same dusk, statically.</p>
+
+  <h2>Signature technique #2 — the breathing ring</h2>
+  <p>The hero product shot is a CSS annulus — two stacked radial-gradients make the titanium torus, a
+    masked conic-gradient adds the brushed sheen — and it doubles as a <strong>4-7-8 breath guide</strong>,
+    the cadence shipped by real wind-down apps. One rAF clock drives the scale, the halo, the phase label
+    and the countdown so nothing can drift apart:</p>
+  <pre><code>const t = ((now - start) / 1000) % 19;           // 4 + 7 + 8
+if      (t &lt; 4)  scale = 1 + A * easeInOutSine(t / 4);        // breathe in
+else if (t &lt; 11) scale = 1 + A + 0.006 * Math.sin(...);       // hold (alive, barely)
+else             scale = 1 + A * (1 - easeInOutSine((t-11)/8)); // breathe out
+ring.style.transform = `scale(${scale})`;</code></pre>
+  <p>The animated label is <code>aria-hidden</code>; screen readers get one static sentence describing
+    the cadence instead of an announcement every four seconds. A visible <strong>"Pause the breath"</strong>
+    button (WCAG 2.2.2) freezes the clock and resumes exactly where it left off. Reduced motion: the ring
+    holds still and the label reads <code>4 · 7 · 8</code>.</p>
+
+  <h2>Signature technique #3 — the animated hypnogram</h2>
+  <p>The night chart is an inline SVG: four stage rows (awake / REM / light / deep) and twenty
+    <code>&lt;rect&gt;</code> bands whose geometry was computed from a realistic 473-minute night —
+    deep sleep front-loaded, REM lengthening toward morning, two brief wakings. Each band carries its
+    chronological index as a CSS variable:</p>
+  <pre><code>&lt;rect class="seg sg-deep" style="--i:2" x="129.3" y="192" width="54.1" .../&gt;
+
+.seg { transform-box: fill-box; transform-origin: left center; }
+.js .hypno .seg { transform: scaleX(0); opacity: 0; }
+.js .hypno.is-in .seg {
+  transform: scaleX(1); opacity: 1;
+  transition: transform .9s var(--ease), opacity .7s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);   /* the night replays, left to right */
+}</code></pre>
+  <p>Because the SVG is complete in the markup and JavaScript only adds the <code>is-in</code> class,
+    the chart is <strong>fully drawn with scripts off</strong>, and the reduced-motion override simply
+    keeps every band visible. The legend's durations (1h 54m REM · 26%…) are the real totals of those
+    twenty rects — the chart and its caption can't disagree.</p>
+
+  <h2>Details that matter</h2>
+  <ul>
+    <li><strong>The score shows its work.</strong> The 87 dial is a 270° arc (<code>stroke-dasharray</code>
+      on a rotated circle) that fills as the number counts up, above six contributor rows — the
+      Oura-taught pattern of never asserting a score without its evidence.</li>
+    <li><strong>One easing, one tempo.</strong> Reveals run at 1.3s, the dial at 2.1s, counters at 1.9s —
+      all on the same soft in-out curve. The page never moves faster than a slow exhale.</li>
+    <li><strong>Stars are drawn once.</strong> A full-resolution canvas scatters ~150 dots, denser near
+      the top, masked out toward the fold. No twinkle loop — calm is cheaper.</li>
+    <li><strong>Progressive enhancement.</strong> A <code>.js</code> class gates every hidden state; the
+      hypnogram, dial, copy and layout all survive with scripts disabled.</li>
+    <li><strong>Honest a11y.</strong> The dial and hypnogram are <code>role="img"</code> with full
+      sentence descriptions, decorative canvases are <code>aria-hidden</code>, and every interactive
+      element has a gold <code>:focus-visible</code> outline.</li>
+  </ul>
+
+  <h2>Ship it on GitHub Pages</h2>
+  <p>Every path is relative and there is no build step, so deployment is three commands:</p>
+  <pre><code>gh repo create halcyon-ring --public --source . --push
+gh api --method POST /repos/USER/halcyon-ring/pages \
+  -f 'source[branch]=main' -f 'source[path]=/'
+# live at https://USER.github.io/halcyon-ring/ in ~1 min</code></pre>
+  <p>A <code>.nojekyll</code> file tells Pages to serve the folder as-is. That's the whole pipeline.</p>
+
+  <hr class="rule" />
+  <p class="note">Halcyon Ring is a design-showcase concept — there is no physical ring, and last
+    night's data is a hand-built, realistic night, not a reading. See the repository README for the
+    full demo-vs-real map.</p>
+  <a class="back" href="../">← Back to Halcyon Ring</a>
+</div>
+</body>
+</html>

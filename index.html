@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>document.documentElement.classList.add('js')</script>
+<title>Halcyon Ring — wake with the light you were promised</title>
+<meta name="description" content="Halcyon is a titanium smart ring that reads sleep stages, HRV and temperature the way a lab would — then coaches you into better sleep with gentle, science-grounded guidance." />
+<meta name="theme-color" content="#141026" />
+<meta property="og:title" content="Halcyon Ring — wake with the light you were promised" />
+<meta property="og:description" content="A titanium sleep-science ring. Stages, HRV, temperature — and coaching that never shouts." />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<canvas id="dusk" class="dusk" aria-hidden="true"></canvas>
+<canvas id="stars" class="stars" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="Halcyon home">
+    <span class="brand-ring" aria-hidden="true"></span>
+    <span class="brand-word">Halcyon</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#score">Last night</a>
+    <a href="#ring">The ring</a>
+    <a href="#science">Science</a>
+    <a href="./guide/">Guide</a>
+    <a class="nav-cta" href="#preorder">Pre-order</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Sleep-science wearable · titanium</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Wake with the light</span></span>
+        <span class="line"><span>you were <em>promised.</em></span></span>
+      </h1>
+      <p class="hero-sub reveal">Halcyon reads your night the way a sleep lab would — stages,
+        heart-rate variability, skin temperature — then coaches you toward better sleep in a
+        voice that never shouts. Breathe with the ring for a moment. You’re already winding down.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#preorder">Pre-order — $349</a>
+        <a class="btn btn-ghost" href="#score">See last night →</a>
+      </div>
+    </div>
+
+    <div class="hero-breath reveal">
+      <div class="breath" id="breath">
+        <div class="breath-halo" id="breathHalo" aria-hidden="true"></div>
+        <div class="breath-scale" id="breathScale" aria-hidden="true">
+          <div class="breath-ring"></div>
+          <div class="breath-sheen"></div>
+          <div class="breath-inner"></div>
+        </div>
+        <div class="breath-text" aria-hidden="true">
+          <span class="breath-phase" id="breathPhase">breathe in</span>
+          <span class="breath-count" id="breathCount">4</span>
+        </div>
+        <p class="sr-only">The Halcyon ring doubles as a breath guide: it expands while you
+          inhale for four seconds, holds for seven, and eases back while you exhale for eight.</p>
+      </div>
+      <button class="breath-toggle" id="breathToggle" type="button" aria-pressed="false" hidden>Pause the breath</button>
+    </div>
+  </section>
+
+  <!-- ============ SLEEP SCORE ============ -->
+  <section id="score" class="score">
+    <div class="section-head">
+      <p class="kicker reveal">[ Last night ]</p>
+      <h2 class="reveal">One number, honestly earned.</h2>
+      <p class="lede reveal">Every morning Halcyon folds the night into a single score — and then
+        shows its work. Stages, efficiency, timing: nothing asserted, everything measured.</p>
+    </div>
+
+    <div class="score-grid">
+      <!-- score dial + contributors -->
+      <article class="panel score-panel reveal">
+        <p class="panel-kicker">Sleep score · Tue Jul 7 → Wed Jul 8</p>
+        <figure class="dial" role="img" aria-label="Sleep score 87 out of 100 — Restored.">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="dialGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#6d6ae0"/>
+                <stop offset=".6" stop-color="#e5a9b0"/>
+                <stop offset="1" stop-color="#e8c68a"/>
+              </linearGradient>
+            </defs>
+            <circle class="dial-track" cx="110" cy="110" r="90"
+              stroke-dasharray="424.1 565.5" transform="rotate(135 110 110)"/>
+            <circle class="dial-value" id="dialValue" cx="110" cy="110" r="90"
+              stroke="url(#dialGrad)" stroke-dasharray="369 565.5" transform="rotate(135 110 110)"/>
+          </svg>
+          <div class="dial-read" aria-hidden="true">
+            <span class="dial-num" id="dialNum" data-score="87">87</span>
+            <span class="dial-word">Restored</span>
+          </div>
+        </figure>
+
+        <ul class="contrib" id="contrib">
+          <li class="c-row" style="--w:.91;--i:0"><span class="c-name">Total sleep</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">7h 18m</span></li>
+          <li class="c-row" style="--w:.93;--i:1"><span class="c-name">Efficiency</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">93%</span></li>
+          <li class="c-row" style="--w:.88;--i:2"><span class="c-name">Deep sleep</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">1h 40m · 23%</span></li>
+          <li class="c-row" style="--w:.96;--i:3"><span class="c-name">REM sleep</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">1h 54m · 26%</span></li>
+          <li class="c-row" style="--w:.84;--i:4"><span class="c-name">Latency</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">12m</span></li>
+          <li class="c-row" style="--w:.90;--i:5"><span class="c-name">Timing</span><span class="c-bar" aria-hidden="true"><i></i></span><span class="c-val">Aligned</span></li>
+        </ul>
+      </article>
+
+      <!-- hypnogram + coach -->
+      <div class="score-right">
+        <article class="panel hypno-panel reveal">
+          <p class="panel-kicker">Sleep stages · 10:54 pm — 6:47 am</p>
+          <figure class="hypno" id="hypno" role="img"
+            aria-label="Hypnogram of last night: 7 hours 53 minutes in bed, cycling between awake, REM, light and deep sleep. Deep sleep concentrated in the first third of the night, REM lengthening toward morning.">
+            <svg viewBox="0 0 760 248" aria-hidden="true">
+              <!-- row guides -->
+              <line class="row-line" x1="78" y1="46" x2="752" y2="46"/>
+              <line class="row-line" x1="78" y1="98" x2="752" y2="98"/>
+              <line class="row-line" x1="78" y1="150" x2="752" y2="150"/>
+              <line class="row-line" x1="78" y1="202" x2="752" y2="202"/>
+              <!-- row labels -->
+              <text class="row-label" x="8" y="50">AWAKE</text>
+              <text class="row-label" x="8" y="102">REM</text>
+              <text class="row-label" x="8" y="154">LIGHT</text>
+              <text class="row-label" x="8" y="206">DEEP</text>
+              <!-- stage bands (chronological, staggered on reveal) -->
+              <rect class="seg sg-awake" style="--i:0" x="78.0" y="36" width="17.1" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:1" x="95.1" y="140" width="34.2" height="20" rx="6"/>
+              <rect class="seg sg-deep" style="--i:2" x="129.3" y="192" width="54.1" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:3" x="183.4" y="140" width="25.6" height="20" rx="6"/>
+              <rect class="seg sg-rem" style="--i:4" x="209.1" y="88" width="25.6" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:5" x="234.7" y="140" width="57.0" height="20" rx="6"/>
+              <rect class="seg sg-deep" style="--i:6" x="291.7" y="192" width="51.3" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:7" x="343.0" y="140" width="19.9" height="20" rx="6"/>
+              <rect class="seg sg-rem" style="--i:8" x="363.0" y="88" width="37.0" height="20" rx="6"/>
+              <rect class="seg sg-awake" style="--i:9" x="400.0" y="36" width="8.5" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:10" x="408.6" y="140" width="42.7" height="20" rx="6"/>
+              <rect class="seg sg-deep" style="--i:11" x="451.3" y="192" width="37.0" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:12" x="488.4" y="140" width="19.9" height="20" rx="6"/>
+              <rect class="seg sg-rem" style="--i:13" x="508.3" y="88" width="45.6" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:14" x="553.9" y="140" width="45.6" height="20" rx="6"/>
+              <rect class="seg sg-awake" style="--i:15" x="599.5" y="36" width="8.5" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:16" x="608.1" y="140" width="37.0" height="20" rx="6"/>
+              <rect class="seg sg-rem" style="--i:17" x="645.1" y="88" width="54.1" height="20" rx="6"/>
+              <rect class="seg sg-light" style="--i:18" x="699.3" y="140" width="37.0" height="20" rx="6"/>
+              <rect class="seg sg-awake" style="--i:19" x="736.3" y="36" width="15.7" height="20" rx="6"/>
+              <!-- time axis -->
+              <text class="tick" x="78" y="238">10:54p</text>
+              <text class="tick" x="172" y="238" text-anchor="middle">12a</text>
+              <text class="tick" x="343" y="238" text-anchor="middle">2a</text>
+              <text class="tick" x="514" y="238" text-anchor="middle">4a</text>
+              <text class="tick" x="685" y="238" text-anchor="middle">6a</text>
+              <text class="tick" x="752" y="238" text-anchor="end">6:47a</text>
+            </svg>
+          </figure>
+          <ul class="hypno-legend">
+            <li><i class="chip chip-awake" aria-hidden="true"></i>Awake <span>0h 35m</span></li>
+            <li><i class="chip chip-rem" aria-hidden="true"></i>REM <span>1h 54m · 26%</span></li>
+            <li><i class="chip chip-light" aria-hidden="true"></i>Light <span>3h 44m · 51%</span></li>
+            <li><i class="chip chip-deep" aria-hidden="true"></i>Deep <span>1h 40m · 23%</span></li>
+          </ul>
+        </article>
+
+        <article class="panel coach reveal">
+          <p class="panel-kicker">Coach · tonight</p>
+          <h3 class="coach-title">Lights low by 10:40.</h3>
+          <p class="coach-body">Your deep sleep arrives almost entirely in the first third of the
+            night — give it an earlier door. Dim the room at ten, breathe with the ring for two
+            minutes, and let the morning take care of itself.</p>
+          <p class="coach-meta">wind-down 10:12 pm · bedtime 10:40 pm · wake window 6:30–6:50 am</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE RING ============ -->
+  <section id="ring" class="ring">
+    <div class="section-head">
+      <p class="kicker reveal">[ The ring ]</p>
+      <h2 class="reveal">Instruments, worn lightly.</h2>
+      <p class="lede reveal">Everything a sleep lab would wire to you, folded into four grams of
+        titanium. No screen, no buzzing, nothing glowing at 3 a.m. It measures; you sleep.</p>
+    </div>
+
+    <div class="ring-grid">
+      <figure class="ring-visual reveal" role="img" aria-label="The Halcyon ring: a slim brushed-titanium band, its inner surface carrying three sensor windows — optical pulse, temperature and motion.">
+        <svg viewBox="0 0 480 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="ti" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f2f0f9"/>
+              <stop offset=".38" stop-color="#b9b6ca"/>
+              <stop offset=".62" stop-color="#6a677f"/>
+              <stop offset=".85" stop-color="#4a475e"/>
+              <stop offset="1" stop-color="#8b88a0"/>
+            </linearGradient>
+            <linearGradient id="tiInner" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#dddae8" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#33304a"/>
+            </linearGradient>
+            <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="10"/>
+            </filter>
+          </defs>
+          <!-- floor glow + shadow -->
+          <ellipse cx="240" cy="352" rx="165" ry="24" fill="#0a0718" opacity=".55" filter="url(#soft)"/>
+          <ellipse cx="240" cy="348" rx="110" ry="14" fill="#e5a9b0" opacity=".14" filter="url(#soft)"/>
+          <g class="ring-float">
+            <!-- torus: outer minus inner (front view, slight tilt) -->
+            <path fill="url(#ti)" fill-rule="evenodd" d="
+              M 240 22
+              a 168 156 0 1 0 0.01 0 Z
+              M 240 70
+              a 121 110 0 1 1 -0.01 0 Z"/>
+            <!-- inner wall shading -->
+            <ellipse cx="240" cy="180" rx="121" ry="110" fill="none" stroke="url(#tiInner)" stroke-width="7" opacity=".85"/>
+            <!-- top highlight -->
+            <path d="M 118 108 A 158 140 0 0 1 366 112" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".5" filter="url(#soft)"/>
+            <!-- lower rose reflection -->
+            <path d="M 132 268 A 150 138 0 0 0 352 264" fill="none" stroke="#e5a9b0" stroke-width="8" stroke-linecap="round" opacity=".28" filter="url(#soft)"/>
+            <!-- sensor windows on the inner rim -->
+            <circle cx="196" cy="283" r="5.5" fill="#e8c68a" opacity=".95"/>
+            <circle cx="240" cy="289" r="5.5" fill="#e5a9b0" opacity=".95"/>
+            <circle cx="284" cy="283" r="5.5" fill="#8f8cec" opacity=".95"/>
+          </g>
+          <!-- callouts -->
+          <g class="callout">
+            <line x1="196" y1="283" x2="92" y2="330"/><circle cx="196" cy="283" r="9"/>
+            <text x="88" y="348" text-anchor="middle">IR + RED PPG</text>
+          </g>
+          <g class="callout">
+            <line x1="240" y1="289" x2="240" y2="330"/><circle cx="240" cy="289" r="9"/>
+            <text x="240" y="382" text-anchor="middle">THERMISTOR ±0.01°C</text>
+          </g>
+          <g class="callout">
+            <line x1="284" y1="283" x2="388" y2="330"/><circle cx="284" cy="283" r="9"/>
+            <text x="392" y="348" text-anchor="middle">3-AXIS MOTION</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="spec-grid">
+        <article class="spec reveal" style="--i:0">
+          <span class="spec-val">4 g</span>
+          <h3>Grade-5 titanium</h3>
+          <p>Lighter than a wedding band, sealed to 10 ATM. Brushed dusk finish, hypoallergenic
+            inner shell. You’ll check twice that it’s still on.</p>
+        </article>
+        <article class="spec reveal" style="--i:1">
+          <span class="spec-val">3 signals</span>
+          <h3>Lab-grade sensing</h3>
+          <p>Infrared and red PPG for pulse and HRV, a research-grade thermistor reading skin
+            temperature to ±0.01 °C, and a 3-axis accelerometer for movement.</p>
+        </article>
+        <article class="spec reveal" style="--i:2">
+          <span class="spec-val">7 days</span>
+          <h3>A week per charge</h3>
+          <p>Refilled in 40 minutes on its stone cradle. Charge it while you shower on Sunday,
+            then forget it exists until the next one.</p>
+        </article>
+        <article class="spec reveal" style="--i:3">
+          <span class="spec-val">0 clouds required</span>
+          <h3>On-device first</h3>
+          <p>Sleep staging runs on the ring itself. Nights sync end-to-end encrypted — or stay
+            on your phone entirely. Your sleep is not a product.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCIENCE ============ -->
+  <section id="science" class="science">
+    <div class="section-head">
+      <p class="kicker reveal">[ The science ]</p>
+      <h2 class="reveal">Measured against the gold standard.</h2>
+      <p class="lede reveal">Through a two-year beta, Halcyon’s staging was scored night-for-night
+        against polysomnography — the wired-up laboratory standard — and refined until the
+        difference stopped mattering.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Beta study results">
+      <div class="stat"><span class="s-top"><span class="s-num" data-to="1.4" data-dec="1">1.4</span><span class="s-suf">M</span></span><span class="s-lbl">nights recorded in beta</span></div>
+      <div class="stat"><span class="s-top"><span class="s-num" data-to="94.2" data-dec="1">94.2</span><span class="s-suf">%</span></span><span class="s-lbl">agreement with PSG staging</span></div>
+      <div class="stat"><span class="s-top"><span class="s-num" data-to="4" data-dec="0">4</span><span class="s-suf">g</span></span><span class="s-lbl">of grade-5 titanium</span></div>
+      <div class="stat"><span class="s-top"><span class="s-num" data-to="7" data-dec="0">7</span><span class="s-suf">days</span></span><span class="s-lbl">of battery per charge</span></div>
+    </div>
+
+    <blockquote class="quote reveal">
+      <p>“We built Halcyon to be forgotten by ten p.m. The best instrument in a sleep lab
+        is the one the sleeper never notices.”</p>
+      <cite>— Dr. Mara Ellison, Chief Sleep Scientist</cite>
+    </blockquote>
+  </section>
+
+  <!-- ============ PRE-ORDER ============ -->
+  <section id="preorder" class="closer">
+    <p class="closer-line reveal">The night is half your life.<br/><em>Spend it well.</em></p>
+    <a class="btn btn-primary btn-big reveal" href="#top">Pre-order Halcyon — $349</a>
+    <p class="closer-meta reveal">ships spring 2027 · 30-night trial · free sizing kit · sizes 6–13</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-top">
+    <span class="foot-brand">Halcyon</span>
+    <div class="foot-links">
+      <a href="#score">Last night</a><a href="#ring">The ring</a><a href="#science">Science</a><a href="./guide/">Guide</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Halcyon — a design-showcase concept, not a shipping product or medical device.</span>
+    <span>Designed &amp; built by Fable · <a href="./guide/">How this was built →</a></span>
+  </div>
+</footer>
+
+<script src="./main.js" defer></script>
+</body>
+</html>
