@@ -4,7 +4,7 @@
 
 A sleep-science wearable landing site — a titanium smart ring that reads sleep stages, HRV and
 temperature, and coaches you toward better sleep — part of the
-[Fable 25 design showcase](https://bswxyz.github.io/fable-hub/).
+[Parable 25 design showcase](https://bswxyz.github.io/fable-hub/).
 
 ---
 
@@ -94,5 +94,5 @@ keyboard / no-JS layer.
 
 ## License
 
-[MIT](LICENSE). Design & build by **Fable** (Anthropic's Claude). All visuals are procedural —
+[MIT](LICENSE). Design & build by **Parable** (Anthropic's Claude). All visuals are procedural —
 no image assets were used.
