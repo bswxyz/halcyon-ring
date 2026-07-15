@@ -1,10 +1,42 @@
-# Halcyon Ring
+<!-- parable:beautified -->
+<div align="center">
 
-**Live:** https://bswxyz.github.io/halcyon-ring/ · **Build notes:** https://bswxyz.github.io/halcyon-ring/guide/
+<h1>Halcyon Ring</h1>
+
+<p><strong>Sleep-science wearable — breathing ring + flowing dusk gradients.</strong></p>
+
+<p>
+  <a href="https://bswxyz.github.io/halcyon-ring/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-8b5cf6?style=flat-square&labelColor=1a1a1a"></a>
+  <img alt="Family" src="https://img.shields.io/badge/family-Parable-ec4899?style=flat-square&labelColor=1a1a1a">
+  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%2FJS-f5a623?style=flat-square&labelColor=1a1a1a">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=1a1a1a"></a>
+</p>
+
+<p>
+  <a href="https://bswxyz.github.io/halcyon-ring/"><b>Live demo</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://bswxyz.github.io/halcyon-ring/guide/">Build notes</a>
+  &nbsp;·&nbsp;
+  <a href="https://parable-three.vercel.app/templates">More templates</a>
+</p>
+
+<a href="https://bswxyz.github.io/halcyon-ring/">
+  <img src=".github/preview.jpg" alt="Halcyon Ring — live preview" width="100%">
+</a>
+
+</div>
+
+**Use this template** — copy the source into a new project:
+
+```bash
+npx degit bswxyz/halcyon-ring my-app
+```
+
+
 
 A sleep-science wearable landing site — a titanium smart ring that reads sleep stages, HRV and
 temperature, and coaches you toward better sleep — part of the
-[Parable 25 design showcase](https://bswxyz.github.io/fable-hub/).
+[Parable 25 design showcase](https://parable-three.vercel.app).
 
 ---
 
@@ -94,5 +126,5 @@ keyboard / no-JS layer.
 
 ## License
 
-[MIT](LICENSE). Design & build by **Parable** (Anthropic's Claude). All visuals are procedural —
+[MIT](LICENSE). Design & build by **Parable**. All visuals are procedural —
 no image assets were used.
